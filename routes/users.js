@@ -35,6 +35,28 @@ router.get("/:email",(req,res)=>{
   res.send(filtered_users);
 });
 
+// GET by particular last name: Retrieve all users with a particular last name
+router.get("/lastName/:lastName",(req,res) => {
+    const lastName = req.params.lastName;
+    const filtered_lastName = users.filter((user) => user.lastName === lastName);
+    res.send(filtered_lastName);
+});  
+
+// Function to convert a date string in the format "dd-mm-yyyy" to a Date object
+function getDateFromString(strDate) {
+    let [dd, mm, yyyy] = strDate.split("-");
+    return new Date(yyyy + "/" + mm + "/" + dd);
+}
+
+// Define a route handler for GET requests to the "/sort" endpoint
+router.get("/sort",(req,res) => {
+    let sorted_users = users.sort(function(a, b) {
+        let d1 = getDateFromString(a.DOB);
+        let d2 = getDateFromString(b.DOB);
+        return d1 - d2;
+    });
+    res.send(sorted_users);
+});
 
 // POST request: Create a new user
 router.post("/",(req,res)=>{
@@ -91,8 +113,8 @@ router.delete("/:email", (req, res) => {
 });
 
 // Define a route handler for GET requests to the root path "/"
-/*router.get("/",(req,res) => {
+router.get("/",(req,res) => {
     res.send(JSON.stringify({users}, null, 4));
 });
-*/
+
 module.exports=router;
